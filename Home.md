@@ -13,14 +13,22 @@ Welcome to the roim wiki!
 ## 2. Two ways are provided 
 ### 2.1  Using ImagePanel
 the easiest way is to create an instance of ImagePanel class and add it into JPanel based container. In this case two controls will be present on the screen image and W/L bar. 
-             
-        IMultiframeImage image = new MultiframeImage(ImageProviderFactory.getProvider(stringDICOM_FileName));                    
+
+    FileDialog fd = new FileDialog(this, "Choose", FileDialog.LOAD);            
+    fd.setFile("*.dcm"); // NOI18N
+     // following doesn't work on windows see JDK-4031440 
+    fd.setFilenameFilter((File dir, String name) -> name.endsWith(".dcm") || name.endsWith(".dicom"));
+    fd.setVisible(true);
+
+    if (null != fd.getFile()) {      
+        IMultiframeImage image = new MultiframeImage(ImageProviderFactory.getProvider(fd.getDirectory() + fd.getFile()));                    
         ImagePanel view = new ImagePanel();
         view.setImage(image);               
         view.setPreferredSize(jPanel1.getSize());  
         jPanel1.setLayout(new BorderLayout()); 
         jPanel1.add(view, BorderLayout.CENTER); 
         jPanel1.validate();   
+    }
 
 ###2.2  Using ImageView    
 In this case you'll create an instance of ImageView class or one of its descendants (GridImageView, OffsetImageView) and add it into your JPanel based container and if necessary add LUTControl - W/L bar control - to the same (or another) container. Following piece of code exemplifies this concept. 
