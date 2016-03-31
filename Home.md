@@ -34,7 +34,7 @@ the easiest way is to create an instance of ImagePanel class and add it into JPa
 In this case you'll create an instance of ImageView class or one of its descendants (GridImageView, OffsetImageView) and add it into your JPanel based container and if necessary add LUTControl - W/L bar control - to the same (or another) container. Following piece of code exemplifies this concept. 
        
         IMultiframeImage image = new MultiframeImage(ImageProviderFactory.getProvider(stringDICOM_FileName)); 
-        ImageView  view = new ImageView();
+        ImageView view = new ImageView();
         LUTControl lutc = new LUTControl();
         view.setImage(image);
         lutc.attach(view);                  
@@ -44,4 +44,6 @@ In this case you'll create an instance of ImageView class or one of its descenda
         jPanel1.add(lutc, BorderLayout.LINE_END);            
         jPanel1.validate(); 
  
+<b><i>That is! </b></i>
+
  
