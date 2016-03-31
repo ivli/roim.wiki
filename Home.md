@@ -4,9 +4,9 @@ Welcome to the roim wiki!
 
 1. Include dependency to roim into your POM file
         <dependency>
-            <groupId>com.ivli</groupId>
-            <artifactId>roim</artifactId>
-            <version>0.5-SNAPSHOT</version>
+          <groupId>com.ivli</groupId>
+          <artifactId>roim</artifactId>
+          <version>0.5-SNAPSHOT</version>
         </dependency>
 2. Two ways are provided 
   2.1  Using ImagePanel
