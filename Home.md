@@ -7,10 +7,10 @@ Welcome to the roim wiki!
         <dependency>
           <groupId>com.ivli</groupId>
           <artifactId>roim</artifactId>
-          <version>0.5-SNAPSHOT</version>
+          <version>0.9-SNAPSHOT</version>
         </dependency>
        
-## 2. Two ways are provided 
+## 2. Two ways provided 
 ### 2.1  Using ImagePanel
 the easiest way is to create an instance of ImagePanel class and add it into JPanel based container. In this case two controls will be present on the screen image and W/L bar. 
 
@@ -21,7 +21,7 @@ the easiest way is to create an instance of ImagePanel class and add it into JPa
     fd.setVisible(true);
 
     if (null != fd.getFile()) {      
-        IMultiframeImage image = new MultiframeImage(ImageProviderFactory.getProvider(fd.getDirectory() + fd.getFile()));                    
+        IMultiframeImage image = MultiframeImage.create(ImageProviderFactory.getProvider(fd.getDirectory() + fd.getFile()));                    
         ImagePanel view = new ImagePanel();
         view.setImage(image);               
         view.setPreferredSize(jPanel1.getSize());  
@@ -31,9 +31,9 @@ the easiest way is to create an instance of ImagePanel class and add it into JPa
     }
 
 ###2.2  Using ImageView    
-In this case you'll create an instance of ImageView class or one of its descendants (GridImageView, OffsetImageView) and add it into your JPanel based container and if necessary add LUTControl - W/L bar control - to the same (or another) container. Following piece of code exemplifies this concept. 
+In this case ImageView class or one of its descendants (GridImageView, OffsetImageView) will be used.  And this is up to you how to add it and if necessary add LUTControl - W/L bar control - into your swing container (the same or another). Following piece of code exemplifies this concept. 
        
-        IMultiframeImage image = new MultiframeImage(ImageProviderFactory.getProvider(stringDICOM_FileName)); 
+        IMultiframeImage image = MultiframeImage.create(ImageProviderFactory.getProvider(stringDICOM_FileName)); 
         ImageView view = new ImageView();
         LUTControl lutc = new LUTControl();
         view.setImage(image);
