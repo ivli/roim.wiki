@@ -1,5 +1,3 @@
-Welcome to the roim wiki!
-
 ##1. Introduction
 Roim is a class library designed to help implementing software for processing nuclear medicine (hereinafter NM) data. 
 This development was inspired by <a href="https://imagej.nih.gov/ij/">ImageJ</a> image viewer and written in Java.
@@ -54,4 +52,7 @@ Following piece of code exemplifies this concept.
  
 <b><i>That is! </b></i>
 
+<span class="signature"> Good luck.
+    <br>I. 
+</span>
  
