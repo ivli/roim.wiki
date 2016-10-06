@@ -1,6 +1,6 @@
 Welcome to the roim wiki!
 
-#1. Introduction
+##1. Introduction
 Roim is a class library written in Java and it is designed to ease help implementing software for processing nuclear medicine (hereinafter NM) data. This library implements a set of controls, screen primitives and means of data processing and visualization. These include: 
 - regions of interest (hereinafter ROI) of rectangular, elliptic and free form shape - once ROI is created it can be moved, reshaped, deleted, pinned, etc and a set of characteristics can be measured. Among them area (in pixels and cm), integral density (i.e. arithmetic sum of pixel values), min/max/avg pixel. For the case multiframe image - often seen in NM - this information will be extracted out of all the frames and then one will have a possibility to build and display curves like "density over time";
 - measure - it is meant for extracting geometrical information of the images;
@@ -11,10 +11,11 @@ Beyound aforementioned tools there is a number of instruments to adjust visualiz
 The library employs <a href=http://www.dcm4che.org/>DCM4CHE</a> library to handle DICOM data and <a href=https://aparapi.github.io/>aparapi</a> to engage GPU into data processing. 
 Finally the library includes several applications for the sake of illustration of the basic concepts and principles behind the design.  
 
-#How to add DICOM viewing capabilities to swing application using roim
-## 2. There are two ways provided 
-### 2.1  Using ImagePanel
-the easiest way is to create an instance of ImagePanel class and add it into JPanel based container. In this case two controls will be present on the screen image and W/L bar. 
+##2. Starting an application on roim   
+Basically there are several ways depending on the functionality and data presentation one shall be preferred over others.
+The first and the simplest one employs ImageView class it is suitable for application of single view     
+###2.1  Using ImageView 
+the easiest way is to create an instance of ImageView class and add it into JPanel based container, assuming the container assigned BorderLayout the code might look like following. Last two lines add LUT and Frame controls right and bottom of the container respectively. 
 
     FileDialog fd = new FileDialog(this, "Choose", FileDialog.LOAD);            
     fd.setFile("*.dcm"); 
@@ -24,26 +25,29 @@ the easiest way is to create an instance of ImagePanel class and add it into JPa
 
     if (null != fd.getFile()) {      
         IMultiframeImage dcm = ImageFactory.create(fd.getDirectory() + fd.getFile());                                 
-        ImageView image = ImageView.create(dcm, ImageView.DEFAULT_IMAGE_MODE);                      
-        jPanel1.setLayout(new BorderLayout());
+        ImageView image = ImageView.create(dcm, ImageView.DEFAULT_IMAGE_MODE);                             
+        iPanel.add(image, BorderLayout.CENTER);
+        iPanel.add(LUTControl.create(image), BorderLayout.LINE_END);
+        iPanel.add(FrameControl.create(image), BorderLayout.PAGE_END);
+    }
+
+###2.2  Using ImageViewGroup    
+Not seldom it is the best to display an image with different presentation parameters for instance LUT or intensity or even show frame by frame and composite frame (a frame composed of a set of frames within a particular range) the same time.
+Following piece of code exemplifies this concept. 
+        ImageViewGroup    iGroup = ImageViewGroup.create(anImage);
+        ImageView image = iGroup.createView(ImageView.DEFAULT_IMAGE_MODE);                               
         jPanel1.add(image, BorderLayout.CENTER);
         jPanel1.add(LUTControl.create(image), BorderLayout.LINE_END);
         jPanel1.add(FrameControl.create(image), BorderLayout.PAGE_END);
-    }
-
-###2.2  Using ImageView    
-In this case ImageView class or one of its descendants (GridImageView, OffsetImageView) will be used.  And this is up to you how to add it and if necessary add LUTControl - W/L bar control - into your swing container (the same or another). Following piece of code exemplifies this concept. 
-       
-        IMultiframeImage image = MultiframeImage.create(ImageProviderFactory.getProvider(stringDICOM_FileName)); 
-        ImageView view = new ImageView();
-        LUTControl lutc = new LUTControl();
-        view.setImage(image);
-        lutc.attach(view);                  
-        view.setPreferredSize(jPanel1.getSize());        
-        jPanel1.setLayout(new BorderLayout());
-        jPanel1.add(view, BorderLayout.CENTER);
-        jPanel1.add(lutc, BorderLayout.LINE_END);            
-        jPanel1.validate(); 
+                      
+        ImageView sumView = iGroup.createView(ImageView.DEFAULT_COMPOSITE_IMAGE_MODE); 
+        jPanel3.add(sumView, BorderLayout.CENTER);
+        jPanel3.add(LUTControl.create(sumView), BorderLayout.LINE_END);
+            
+        ImageView gridView = iGroup.createGridView();//ImageView.create(sum, root);
+        jPanel4.add(gridView, BorderLayout.CENTER);
+        jPanel4.add(LUTControl.create(gridView), BorderLayout.LINE_END);
+     
  
 <b><i>That is! </b></i>
 
