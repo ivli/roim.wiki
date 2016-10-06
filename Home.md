@@ -1,7 +1,10 @@
 Welcome to the roim wiki!
 
 ##1. Introduction
-Roim is a class library written in Java and it is designed to ease help implementing software for processing nuclear medicine (hereinafter NM) data. This library implements a set of controls, screen primitives and means of data processing and visualization. These include: 
+Roim is a class library designed to help implementing software for processing nuclear medicine (hereinafter NM) data. 
+This development was inspired by <a href="https://imagej.nih.gov/ij/">ImageJ</a> image viewer and written in Java.
+It is designed to be vendor neutral and shall support most of modalities. Among tested are NM/DR/DXR/CT/PET/MR.
+It has implementations for a set of controls, screen primitives and algorithms to extract, process and display biomedical information hidden in study files. These include: 
 - regions of interest (hereinafter ROI) of rectangular, elliptic and free form shape - once ROI is created it can be moved, reshaped, deleted, pinned, etc and a set of characteristics can be measured. Among them area (in pixels and cm), integral density (i.e. arithmetic sum of pixel values), min/max/avg pixel. For the case multiframe image - often seen in NM - this information will be extracted out of all the frames and then one will have a possibility to build and display curves like "density over time";
 - measure - it is meant for extracting geometrical information of the images;
 - profile - a tool to display density profile over a rectangular area of an image;
