@@ -53,12 +53,13 @@ Following piece of code exemplifies this concept.
 <b><i>That is! </b></i>
 ###3 Maven integration
 
-In order to include Roim in your Maven project all is necessary to add following two sections in pom file 
-    <dependency>
-        <groupId>com.github.ivli</groupId>
-        <artifactId>roim</artifactId>
-        <version>v0.9.6</version> 
-    </dependency>
+In order to include Roim in Maven project all is needed to add following two sections into project's pom file:
+ 
+     <dependency>
+         <groupId>com.github.ivli</groupId>
+         <artifactId>roim</artifactId>
+         <version>v0.9.6</version> 
+     </dependency>
 
 and do not forget to add github based repository    
    
@@ -68,7 +69,7 @@ and do not forget to add github based repository
         <snapshots>
             <enabled>true</enabled>
             <updatePolicy>always</updatePolicy>
-    </snapshots>
+        </snapshots>
     </repository>
 
 
